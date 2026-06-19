@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer circle -->
+  <circle cx="32" cy="32" r="29" stroke="#181715" stroke-width="3.5"/>
+
+  <!-- One latitude ellipse, one longitude ellipse — enough to read as a globe at 16px -->
+  <ellipse cx="32" cy="32" rx="29" ry="13" stroke="#181715" stroke-width="2.6"/>
+  <ellipse cx="32" cy="32" rx="13" ry="29" stroke="#181715" stroke-width="2.6"/>
+
+  <!-- Equator -->
+  <line x1="3" y1="32" x2="61" y2="32" stroke="#181715" stroke-width="3"/>
+
+  <!-- Two simple landmass blobs, bold enough to survive downscaling -->
+  <path d="M19 17 q5 -3 9 0 q2 3 -1 6 q-4 3 -8 1 q-3 -2 0 -7 Z" fill="#181715"/>
+  <path d="M37 39 q6 -2 9 2 q1 3 -2 5 q-5 2 -8 -1 q-2 -3 1 -6 Z" fill="#181715"/>
+</svg>

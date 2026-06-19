@@ -1,8 +1,23 @@
 # Hub — Phase 2: Notes, Projects, Calendar, Tools
 
+> **This is source code, not a website you can open directly.** There's no
+> `index.html` because this is a Next.js application — it has to be built
+> and run by Node.js (locally) or a host like Vercel (for a real URL) before
+> it produces any web page. See "Running it" below. Dragging this zip into
+> a static-site uploader won't show anything; that's expected, not a bug.
+
 Building on the Phase 1 shell. This phase adds the highest-priority feature
 (Notes, organized by your domains) plus a working Projects tracker wired to
 your real Notion database, a Calendar embed, and a Tools/Publications page.
+
+## Favicon
+
+A small greyscale globe — latitude/longitude lines plus two simple
+landmasses, rendered in your ink/paper tokens so it switches with light and
+dark mode automatically. Lives as `icon.svg` / `icon-dark.svg` in `public/`,
+with a rasterized `favicon.ico` and Apple/Android touch icons for broader
+compatibility. Browsers cache favicons aggressively — if you don't see the
+new one after deploying, hard-refresh or open in a private window.
 
 ## What's new in this phase
 
@@ -102,10 +117,30 @@ Add the same two variables in Vercel project settings for production.
 
 ## Running it
 
+**To preview locally** (on your own computer, in a terminal):
+
 ```bash
 npm install
 npm run dev
 ```
+
+Then open `http://localhost:3000` in a browser — that's the only way to
+actually see this project run.
+
+**To get a real, shareable URL you can use on your phone** — this is
+almost certainly what you want day to day:
+
+```bash
+git init
+git add .
+git commit -m "Hub"
+git remote add origin <a-new-empty-github-repo-url>
+git push -u origin main
+```
+
+Then go to vercel.com → Add New → Project → Import that GitHub repo. Vercel
+runs the install and build for you and gives you a live URL, same as your
+other projects. No zip uploads anywhere in this flow.
 
 ## A note on fonts in sandboxed environments
 
