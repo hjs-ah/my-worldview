@@ -1,1 +1,126 @@
-# my-worldview
+# Hub — Phase 2: Notes, Projects, Calendar, Tools
+
+Building on the Phase 1 shell. This phase adds the highest-priority feature
+(Notes, organized by your domains) plus a working Projects tracker wired to
+your real Notion database, a Calendar embed, and a Tools/Publications page.
+
+## What's new in this phase
+
+### Notes (`/notes`) — top priority
+- Organized by your four domains: Ministry, Doctoral Studies, Professional,
+  Tech/Vibe (+ General catch-all) — mirrors your existing Notion "Domains of
+  Impact" structure exactly, so there's nothing new to learn.
+- Tags on every note (type `#tag` or hit enter in the tag field).
+- Voice capture using the browser's built-in speech recognition (Chrome,
+  Safari, Edge support this natively — no extra service or cost). Tap the
+  mic, talk, tap again to stop; the transcript drops into the note body.
+- **Storage today:** local-first via `localStorage` — works instantly,
+  offline, on any one device. **It does not yet sync across devices.** That
+  needs the Supabase backend (next phase): same function signatures in
+  `src/lib/store/notes-store.ts`, swapped for real API calls, plus a merge
+  strategy for edits made offline on two devices before they reconnect.
+  Flagging this clearly now so it's not a surprise later — this is the
+  single most important piece of unfinished plumbing.
+
+### Journal (`/journal`)
+A filtered view of notes tagged `journal` — exactly as you described, no
+separate data model.
+
+### Projects (`/projects`)
+Two halves:
+1. **Linked projects** — a small registry (`src/lib/projects-config.ts`)
+   seeded with what's already in your Notion workspace (Portfolio, Impact
+   Narratives, Vantage Labs, etc.). Each card deep-links to that project's
+   Notion page for editing, plus its GitHub repo and live URL where known.
+   Add more by editing that file or asking Claude to find the link.
+2. **Domain Projects Tracker** — reads and writes your real, existing
+   Notion database (the one at the link you originally shared) live. "Log
+   update" opens a short form — name, domain, status, focus area, notes —
+   and saves it straight to Notion. No separate database to keep in sync;
+   Notion stays the single source of truth, the hub is just a faster way
+   to look at and add to it.
+
+   **Setup required** (one-time, ~5 minutes):
+   1. Go to [notion.so/my-integrations](https://www.notion.so/my-integrations),
+      create a new internal integration, copy its token (starts with `secret_`).
+   2. Open the "Domain Projects Tracker" database in Notion → `•••` menu →
+      Connections → add your new integration.
+   3. In Vercel project settings → Environment Variables, add:
+      - `NOTION_TOKEN` = the token from step 1
+      - `NOTION_PROJECTS_DB_ID` = the data source ID (the part after
+        `collection://` in the database's URL — ask Claude to look this up
+        if you're not sure)
+   4. Redeploy. The tracker section will go from an error message to live
+      data automatically.
+
+### Calendar (`/calendar`)
+An iframe embed of your Google Calendar, plus a one-click link to open
+Google Calendar directly — no calendar UI was rebuilt, exactly as you asked.
+Tap the gear icon once to paste your calendar ID (found in Google Calendar
+→ Settings → Integrate calendar). Falls back to a plain link if you'd
+rather not embed it.
+
+### Tools (`/tools`)
+Icon grid: Notion, Claude, Supabase, Vercel, Resend, Consensus, and **iA
+Writer**. A note on iA Writer specifically, since it's different from the
+others — see below.
+
+### Publications
+A small section under Tools. Empty for now — tell Claude what to add
+(title, link, type) and it'll populate `src/lib/publications-config.ts`.
+Lower priority than Notes per your direction; can pull from your portfolio
+site's Notion CMS automatically later if that's useful.
+
+## iA Writer — what's actually possible
+
+iA Writer is a local Mac/iOS/Windows app with no public web API, so it
+can't be linked the way Notion or Vercel can. What it does have is a custom
+URL scheme (`iawriter://`) that can launch the app, and — with more setup —
+open or even create a *specific* document.
+
+**Right now:** the Tools icon just launches the app (`iawriter://`). This
+works immediately, no setup.
+
+**If you want a direct link to a specific document:** iA Writer requires an
+auth token generated per-device, found in iA Writer → Preferences → General
+→ URL Commands (Mac) or Library → Settings → URL Commands (iOS). It's
+synced across your devices via iCloud once set. If you generate that token
+and share it, we can build a real deep link straight to, say, your
+dissertation draft. Didn't want to build that speculatively since it's
+extra setup on your end for a feature you may not need yet.
+
+## Environment variables
+
+Create a `.env.local` file (not committed to git) for local development:
+
+```
+NOTION_TOKEN=secret_xxxxxxxxxxxx
+NOTION_PROJECTS_DB_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+Add the same two variables in Vercel project settings for production.
+
+## Running it
+
+```bash
+npm install
+npm run dev
+```
+
+## A note on fonts in sandboxed environments
+
+`next/font/google` fetches font files at build time, requiring network
+access to `fonts.googleapis.com`. Works fine on Vercel. In a network-
+restricted sandbox you'll see a fetch error — swap the three Google Font
+imports in `src/app/layout.tsx` for system font stacks to verify the build,
+then restore before deploying.
+
+## What's next (Phase 3+)
+
+- Supabase backend: real auth, real cross-device sync for notes (with
+  offline merge), nav preferences synced instead of localStorage-only
+- Tasks: priority levels, checkboxes, Haiku-based organizing
+- Git sync: notes mirrored to a private GitHub repo on save
+- Google Calendar push notifications (new events) and Notion/Supabase
+  update notifications
+- Theology feed (peer-reviewed sources)

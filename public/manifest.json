@@ -1,0 +1,10 @@
+{
+  "name": "Hub",
+  "short_name": "Hub",
+  "description": "A quiet place for notes, tasks, and the rest of it.",
+  "start_url": "/notes",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": []
+}
