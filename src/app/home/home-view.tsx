@@ -68,7 +68,7 @@ export function HomeView() {
                   <Link
                     key={note.id}
                     href="/notes"
-                    className={`flex items-center gap-3 px-4 py-2.5 hover:bg-grey-100/40 transition-colors ${
+                    className={`flex items-center gap-3 px-4 py-2.5 hover:bg-bg-muted transition-colors ${
                       i !== recent.length - 1 ? "border-b border-border" : ""
                     }`}
                   >

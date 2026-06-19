@@ -52,7 +52,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
               compact ? "h-7 w-7" : "h-8 w-[42px]",
               active
                 ? "bg-foreground text-background"
-                : "text-foreground-muted hover:text-foreground hover:bg-grey-100/50"
+                : "text-foreground-muted hover:text-foreground hover:bg-bg-muted"
             )}
           >
             <Icon size={compact ? 13 : 14} strokeWidth={1.75} />

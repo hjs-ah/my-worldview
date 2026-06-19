@@ -67,7 +67,7 @@ export function NotesView() {
           <button
             type="button"
             onClick={() => setComposing(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-bg-muted transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             New note
@@ -136,31 +136,31 @@ export function NotesView() {
                     {domainNotes.length}
                   </span>
                 </div>
-                {domainNotes.map((note) => (
-                  <button
-                    key={note.id}
-                    type="button"
-                    onClick={() => setSelectedId(note.id)}
-                    className={cn(
-                      "w-full text-left px-4 py-2.5 sm:py-2 border-l-2 transition-colors",
-                      selectedId === note.id
-                        ? "border-foreground bg-grey-100/60"
-                        : "border-transparent hover:bg-grey-100/40"
-                    )}
-                  >
-                    <div className="text-[13px] sm:text-[12.5px] font-medium truncate">{note.title}</div>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="font-mono text-[10px] text-foreground-faint">
-                        {formatRelative(note.updatedAt)}
-                      </span>
-                      {note.tags.slice(0, 2).map((t) => (
-                        <span key={t} className="font-mono text-[10px] text-foreground-faint">
-                          #{t}
+                <div className="px-2">
+                  {domainNotes.map((note) => (
+                    <button
+                      key={note.id}
+                      type="button"
+                      onClick={() => setSelectedId(note.id)}
+                      className={cn(
+                        "w-full text-left px-3 py-2 rounded-sm transition-colors",
+                        selectedId === note.id ? "bg-bg-muted" : "hover:bg-bg-muted"
+                      )}
+                    >
+                      <div className="text-[13px] sm:text-[12.5px] font-medium truncate">{note.title}</div>
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <span className="font-mono text-[10px] text-foreground-faint">
+                          {formatRelative(note.updatedAt)}
                         </span>
-                      ))}
-                    </div>
-                  </button>
-                ))}
+                        {note.tags.slice(0, 2).map((t) => (
+                          <span key={t} className="font-mono text-[10px] text-foreground-faint">
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
             );
           })}
@@ -250,7 +250,7 @@ function FilterChip({
         "h-6 px-2.5 text-[11.5px] whitespace-nowrap transition-colors shrink-0",
         active
           ? "bg-foreground text-background"
-          : "text-foreground-muted hover:bg-grey-100/60"
+          : "text-foreground-muted hover:bg-bg-muted"
       )}
     >
       {label}

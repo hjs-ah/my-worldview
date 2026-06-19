@@ -31,7 +31,7 @@ export function ChatPanel({
   return (
     <div
       className={cn(
-        "fixed inset-y-0 right-0 w-full sm:w-[360px] bg-background-raised border-l border-border z-[60] flex flex-col transition-transform duration-200",
+        "fixed inset-y-0 right-0 w-full sm:w-[360px] bg-background-nav border-l border-border z-[60] flex flex-col transition-transform duration-200",
         open ? "translate-x-0" : "translate-x-full"
       )}
       aria-hidden={!open}

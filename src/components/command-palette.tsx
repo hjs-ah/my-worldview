@@ -10,10 +10,11 @@ interface CommandPaletteProps {
 }
 
 /**
- * Centered command-palette overlay, styled after the Scratch app's
- * Cmd+K-style prompt: a single input line with a leading icon, a helper
- * row explaining what happens next, and Esc/Enter keyboard hints. Opened
- * globally via Cmd+K / Ctrl+K (wired in app-shell.tsx).
+ * Centered command-palette overlay. Chrome values (centering, rounded-xl,
+ * shadow-2xl, max-w-2xl, the slide-down entrance) are ported directly from
+ * erictli/scratch's actual CommandPalette.tsx — read from source, not
+ * approximated from screenshots. The helper-text row is this app's own
+ * addition (Scratch has no AI-chat handoff concept to explain).
  */
 export function CommandPalette({ open, onClose, onSubmit }: CommandPaletteProps) {
   if (!open) return null;
@@ -52,45 +53,36 @@ function CommandPaletteInner({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center pt-[15vh] px-4 bg-foreground/20"
+      className="fixed inset-0 z-[70] flex items-center justify-center py-11 px-4 bg-foreground/20"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[560px] bg-background-raised border border-border rounded-lg shadow-xl shadow-foreground/10 overflow-hidden"
+        className="relative w-full max-w-2xl bg-background-raised rounded-xl shadow-2xl overflow-hidden border border-border animate-slide-down flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 h-14 border-b border-border">
-          <Search size={16} strokeWidth={1.75} className="text-foreground-faint shrink-0" />
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search, or ask Claude…"
-            className="flex-1 bg-transparent text-[15px] outline-none placeholder:text-foreground-faint"
-          />
+        <div className="border-b border-border flex-none">
+          <div className="flex items-center gap-3 px-4.5">
+            <Search size={16} strokeWidth={1.75} className="text-foreground-faint shrink-0" />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Search, or ask Claude…"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              className="flex-1 py-3.5 text-[17px] bg-transparent outline-none placeholder:text-foreground-faint/60"
+            />
+          </div>
         </div>
 
-        <div className="px-4 py-3 bg-background border-b border-border">
+        <div className="px-4.5 py-3">
           <p className="text-[12px] text-foreground-muted leading-relaxed">
             <span className="font-medium text-foreground">Search your notes, tasks, and tools</span>
             {" "}— or ask Claude a question directly. Press Enter to send.
           </p>
-        </div>
-
-        <div className="flex items-center justify-between px-4 h-9 text-[11px] text-foreground-faint">
-          <span className="flex items-center gap-1.5">
-            <kbd className="font-mono border border-border rounded px-1.5 py-0.5 bg-background-raised">
-              Esc
-            </kbd>
-            to close
-          </span>
-          <span className="flex items-center gap-1.5">
-            <kbd className="font-mono border border-border rounded px-1.5 py-0.5 bg-background-raised">
-              Enter
-            </kbd>
-            to submit
-          </span>
         </div>
       </div>
     </div>

@@ -24,7 +24,7 @@ export function JournalView() {
           <button
             type="button"
             onClick={() => setComposing(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-bg-muted transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             New entry

@@ -55,12 +55,12 @@ export function NavShell({
     <div className={cn("min-h-screen bg-background", isTop ? "sm:flex sm:flex-col" : "sm:flex")}>
       <nav
         className={cn(
-          "hidden shrink-0 bg-background-raised border-border sm:flex z-20",
+          "hidden shrink-0 bg-background-nav border-border sm:flex z-20",
           isTop
             ? "flex-row items-center h-12 border-b px-3 gap-1"
             : cn(
                 "flex-col border-r py-3",
-                collapsed ? "w-[52px] items-center px-2" : "w-[212px] px-3"
+                collapsed ? "w-[52px] items-center px-2" : "w-[256px] px-3"
               )
         )}
       >
@@ -103,7 +103,7 @@ export function NavShell({
             onClick={onOpenSearch}
             title="Search (⌘K)"
             className={cn(
-              "flex items-center gap-2.5 text-[13px] text-foreground-muted hover:text-foreground hover:bg-grey-100/60 transition-colors mb-3",
+              "flex items-center gap-2.5 text-[13px] text-foreground-muted hover:text-foreground hover:bg-bg-muted transition-colors mb-3",
               collapsed ? "h-9 w-9 justify-center self-center" : "h-9 px-2.5 w-full"
             )}
           >
@@ -121,7 +121,7 @@ export function NavShell({
             type="button"
             onClick={onOpenSearch}
             title="Search (⌘K)"
-            className="flex items-center gap-1.5 h-8 px-2.5 text-[13px] text-foreground-muted hover:text-foreground hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-8 px-2.5 text-[13px] text-foreground-muted hover:text-foreground hover:bg-bg-muted transition-colors"
           >
             <Search size={14} strokeWidth={1.75} />
           </button>
@@ -230,7 +230,7 @@ function NavRow({
             : "h-9 px-2.5 w-full",
           active
             ? "bg-foreground text-background"
-            : "text-foreground-muted hover:text-foreground hover:bg-grey-100/60"
+            : "text-foreground-muted hover:text-foreground hover:bg-bg-muted"
         )}
       >
         {active && !isTop && !collapsed && (
@@ -280,7 +280,7 @@ function UtilityButton({
         isTop ? "h-8 px-3 w-auto" : collapsed ? "h-9 w-9 justify-center" : "h-9 px-2.5",
         active
           ? "bg-foreground text-background"
-          : "text-foreground-muted hover:text-foreground hover:bg-grey-100/60"
+          : "text-foreground-muted hover:text-foreground hover:bg-bg-muted"
       )}
     >
       <Icon size={15} strokeWidth={1.75} className="shrink-0" />

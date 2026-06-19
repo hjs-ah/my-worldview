@@ -65,7 +65,7 @@ export function ProjectsView() {
           <button
             type="button"
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-bg-muted transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             Log update
@@ -185,7 +185,7 @@ export function ProjectsView() {
                   href={row.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 py-2 border-b border-border hover:bg-grey-100/40 transition-colors px-2 -mx-2"
+                  className="flex items-center gap-3 py-2 border-b border-border hover:bg-bg-muted transition-colors px-2 -mx-2"
                 >
                   <span className="text-[12.5px] font-medium flex-1 truncate">{row.project}</span>
                   <span className="font-mono text-[10px] text-foreground-faint shrink-0">{row.domain}</span>

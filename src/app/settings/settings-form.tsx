@@ -26,7 +26,7 @@ export function SettingsForm() {
               "flex items-center gap-2 h-8 px-3 text-[12px] transition-colors",
               position === "left"
                 ? "bg-foreground text-background"
-                : "text-foreground-muted hover:text-foreground hover:bg-grey-100/60"
+                : "text-foreground-muted hover:text-foreground hover:bg-bg-muted"
             )}
           >
             <PanelLeft size={14} strokeWidth={1.75} />
@@ -41,7 +41,7 @@ export function SettingsForm() {
               "flex items-center gap-2 h-8 px-3 text-[12px] transition-colors border-l border-border",
               position === "top"
                 ? "bg-foreground text-background"
-                : "text-foreground-muted hover:text-foreground hover:bg-grey-100/60"
+                : "text-foreground-muted hover:text-foreground hover:bg-bg-muted"
             )}
           >
             <PanelTop size={14} strokeWidth={1.75} />

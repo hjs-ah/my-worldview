@@ -41,7 +41,7 @@ export function MobileTabBar({
       )}
       <div
         className={cn(
-          "fixed bottom-[56px] left-0 right-0 z-50 bg-background-raised border-t border-border sm:hidden transition-transform duration-150",
+          "fixed bottom-[56px] left-0 right-0 z-50 bg-background-nav border-t border-border sm:hidden transition-transform duration-150",
           moreOpen ? "translate-y-0" : "translate-y-full pointer-events-none"
         )}
       >
@@ -96,7 +96,7 @@ export function MobileTabBar({
 
       {/* Bottom tab bar */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-50 bg-background-raised border-t border-border flex items-stretch sm:hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 bg-background-nav border-t border-border flex items-stretch sm:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         {visible.map((item) => {

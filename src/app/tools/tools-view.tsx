@@ -28,7 +28,7 @@ export function ToolsView() {
               target={tool.isLocalApp ? undefined : "_blank"}
               rel={tool.isLocalApp ? undefined : "noopener noreferrer"}
               title={tool.note}
-              className="group flex flex-col items-center justify-center gap-2 border border-border rounded-md hover:border-border-strong hover:bg-grey-100/40 transition-colors py-5 px-3"
+              className="group flex flex-col items-center justify-center gap-2 border border-border rounded-md hover:border-border-strong hover:bg-bg-muted transition-colors py-5 px-3"
             >
               <div className="h-9 w-9 flex items-center justify-center border border-border-strong rounded font-mono text-[11px] tracking-tight group-hover:bg-foreground group-hover:text-background transition-colors">
                 {initials(tool.label)}
@@ -71,7 +71,7 @@ export function ToolsView() {
                 href={pub.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 border border-border rounded-md px-3 py-2 hover:bg-grey-100/40 transition-colors"
+                className="flex items-center justify-between gap-2 border border-border rounded-md px-3 py-2 hover:bg-bg-muted transition-colors"
               >
                 <span className="text-[12.5px]">{pub.title}</span>
                 <span className="font-mono text-[10px] text-foreground-faint shrink-0">

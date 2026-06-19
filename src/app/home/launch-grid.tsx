@@ -27,7 +27,7 @@ export function LaunchGrid() {
             <Link
               key={item.id}
               href={item.href}
-              className="flex flex-col items-center justify-center gap-1.5 py-4 border-border hover:bg-grey-100/40 transition-colors"
+              className="flex flex-col items-center justify-center gap-1.5 py-4 border-border hover:bg-bg-muted transition-colors"
               style={{
                 borderRightWidth: (i + 1) % 3 === 0 ? 0 : 1,
                 borderTopWidth: i >= 3 ? 1 : 0,
@@ -52,7 +52,7 @@ export function DomainSummary() {
           <Link
             key={d.id}
             href={`/notes?domain=${d.id}`}
-            className="flex items-center gap-2 border border-border rounded-md px-3 py-2.5 hover:bg-grey-100/40 transition-colors"
+            className="flex items-center gap-2 border border-border rounded-md px-3 py-2.5 hover:bg-bg-muted transition-colors"
           >
             <Icon size={13} strokeWidth={1.75} className="text-foreground-faint shrink-0" />
             <span className="text-[12px] text-foreground-muted truncate">{d.label}</span>

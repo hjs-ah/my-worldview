@@ -56,7 +56,7 @@ export function QuickTask() {
                 "h-6 px-2 text-[10.5px] border transition-colors",
                 priority === p.value
                   ? "bg-foreground text-background border-foreground"
-                  : "border-border text-foreground-muted hover:bg-grey-100/50"
+                  : "border-border text-foreground-muted hover:bg-bg-muted"
               )}
             >
               {p.label}
@@ -81,7 +81,7 @@ export function QuickTask() {
               key={task.id}
               type="button"
               onClick={() => toggle(task.id)}
-              className="w-full flex items-center gap-2.5 px-4 py-2 text-left hover:bg-grey-100/40 transition-colors"
+              className="w-full flex items-center gap-2.5 px-4 py-2 text-left hover:bg-bg-muted transition-colors"
             >
               <span className="h-3.5 w-3.5 border border-border-strong flex items-center justify-center shrink-0">
                 <Check size={9} strokeWidth={2.5} className="opacity-0" />

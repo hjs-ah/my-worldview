@@ -1,3 +1,47 @@
+# My Worldview — Phase 2.3: Ported from Scratch's Real Source
+
+This pass is different from the earlier "aesthetic inspired by" attempts —
+the actual erictli/scratch repo (MIT licensed) was cloned and its real
+App.css, CommandPalette.tsx, and Sidebar.tsx were read directly, so the
+values below are verbatim or near-verbatim from their source, not
+approximated from screenshots.
+
+Scratch itself can't be deployed as-is here — it's a Tauri native desktop
+app (confirmed in its own README: macOS/Windows/Linux only, no iOS path),
+which conflicts with the cross-device requirement this project started
+with. So this is a deliberate choice: keep the Next.js web app, port the
+parts of Scratch's design that are genuinely platform-agnostic.
+
+## What's new in this update
+
+- **Real design tokens, not approximated ones.** Replaced the custom
+  warm-grey hex scale with Scratch's actual approach: borders and hover
+  backgrounds are translucent black/white overlays (`rgba(28,25,23,0.08)`
+  light / `rgba(250,249,249,0.07)` dark) over a literal Tailwind
+  stone-900/stone-50 base, not fixed hex greys. This is what actually
+  produces a softer, lower-contrast feel — confirmed with a rendered
+  before/after, not assumed.
+- **Distinct nav background.** The sidebar/mobile tab bar/chat panel now
+  use their own background token, separate from card surfaces — matching
+  Scratch's `bg-secondary` vs `bg` distinction. Previously both used the
+  same token.
+- **Sidebar widened** from 212px to 256px, matching Scratch's actual `w-64`.
+- **Command palette rebuilt to match the real component**: truly centered
+  (not pinned near the top), `rounded-xl`, `shadow-2xl`, `max-w-2xl`, and
+  the actual `slide-down` keyframe/easing from their source wired in. Kept
+  one addition of our own — the helper-text row explaining the Claude
+  hand-off, since Scratch has no equivalent concept to explain.
+- **Notes list rows restructured** to match their actual pattern: inset
+  rounded rows (`rounded-sm`) with hover/selected backgrounds only, no left
+  accent bar — that accent bar was our own invention, not in their design.
+- **Text selection highlight** — a soft yellow (`rgba(250,204,21,0.4)`),
+  ported directly from their source. The only color accent anywhere in the
+  app, and only visible during the transient act of selecting text — does
+  not conflict with "no color in the UI."
+- **Considered and explicitly declined**: a serif letter in note-row avatar
+  tiles (their actual approach) — shown as a rendered comparison, user
+  chose to stay fully sans-serif including that detail.
+
 # My Worldview — Phase 2.2: Typography Weight, Warmth Pass
 
 ## What's new in this update
