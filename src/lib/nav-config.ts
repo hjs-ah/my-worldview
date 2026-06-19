@@ -9,9 +9,11 @@ import {
   MessageCircle,
   Settings,
   CalendarDays,
+  LayoutGrid,
 } from "lucide-react";
 
 export type NavId =
+  | "home"
   | "notes"
   | "tasks"
   | "journal"
@@ -32,6 +34,7 @@ export interface NavItem {
 // Default order — user can drag to reorder; persisted to localStorage
 // under "hub:nav-order" and (later) synced to the user's settings row.
 export const DEFAULT_NAV_ITEMS: NavItem[] = [
+  { id: "home", label: "Home", href: "/", icon: LayoutGrid },
   { id: "notes", label: "Notes", href: "/notes", icon: StickyNote },
   { id: "tasks", label: "Tasks", href: "/tasks", icon: CheckSquare },
   { id: "journal", label: "Journal", href: "/journal", icon: NotebookPen },
@@ -45,3 +48,9 @@ export const UTILITY_NAV_ITEMS = [
   { id: "chat" as const, label: "Ask Claude", icon: MessageCircle },
   { id: "settings" as const, label: "Settings", href: "/settings", icon: Settings },
 ];
+
+export function isNavItemActive(item: NavItem, pathname: string | null): boolean {
+  if (!pathname) return false;
+  if (item.href === "/") return pathname === "/";
+  return pathname.startsWith(item.href);
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Plus, Trash2, ChevronLeft } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { useNotes } from "@/hooks/use-notes";
 import { DOMAINS, type DomainId } from "@/lib/domains";
@@ -22,10 +23,23 @@ function formatRelative(iso: string): string {
   return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
+function isDomainId(value: string | null): value is DomainId {
+  return DOMAINS.some((d) => d.id === value);
+}
+
 export function NotesView() {
   const { notes, loaded, add, remove } = useNotes();
+  const searchParams = useSearchParams();
+  const domainParam = searchParams.get("domain");
   const [composing, setComposing] = useState(false);
-  const [activeDomain, setActiveDomain] = useState<DomainId | "all">("all");
+  // Lazy initializer: if the page was opened with ?domain=, start filtered
+  // to it (e.g. linked from the home page's domain shortcuts). Otherwise
+  // default to "all". This only reads the param once, on first render —
+  // the filter chips below take over after that, which is the expected
+  // behavior (URL sets the initial state, not a persistent binding).
+  const [activeDomain, setActiveDomain] = useState<DomainId | "all">(() =>
+    isDomainId(domainParam) ? domainParam : "all"
+  );
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const grouped = useMemo(() => {
@@ -39,6 +53,9 @@ export function NotesView() {
   }, [notes, activeDomain]);
 
   const selected = notes.find((n) => n.id === selectedId) ?? null;
+  // On mobile, list and detail are mutually exclusive full-width screens.
+  // On sm+ they sit side by side regardless of selection.
+  const showingDetailOnMobile = selected !== null;
 
   return (
     <div className="flex flex-col h-full">
@@ -58,7 +75,12 @@ export function NotesView() {
       />
 
       {/* Domain filter row */}
-      <div className="flex items-center gap-1 px-6 py-2 border-b border-border overflow-x-auto">
+      <div
+        className={cn(
+          "flex items-center gap-1 px-4 sm:px-6 py-2 border-b border-border overflow-x-auto",
+          showingDetailOnMobile && "hidden sm:flex"
+        )}
+      >
         <FilterChip label="All" active={activeDomain === "all"} onClick={() => setActiveDomain("all")} />
         {DOMAINS.map((d) => (
           <FilterChip
@@ -83,7 +105,12 @@ export function NotesView() {
 
       <div className="flex flex-1 min-h-0">
         {/* List, grouped by domain */}
-        <div className="w-[280px] shrink-0 border-r border-border overflow-y-auto">
+        <div
+          className={cn(
+            "w-full sm:w-[280px] shrink-0 sm:border-r border-border overflow-y-auto",
+            showingDetailOnMobile && "hidden sm:block"
+          )}
+        >
           {!loaded && (
             <div className="px-6 py-8 text-[12px] text-foreground-faint">Loading…</div>
           )}
@@ -114,13 +141,13 @@ export function NotesView() {
                     type="button"
                     onClick={() => setSelectedId(note.id)}
                     className={cn(
-                      "w-full text-left px-4 py-2 border-l-2 transition-colors",
+                      "w-full text-left px-4 py-2.5 sm:py-2 border-l-2 transition-colors",
                       selectedId === note.id
                         ? "border-foreground bg-grey-100/60"
                         : "border-transparent hover:bg-grey-100/40"
                     )}
                   >
-                    <div className="text-[12.5px] font-medium truncate">{note.title}</div>
+                    <div className="text-[13px] sm:text-[12.5px] font-medium truncate">{note.title}</div>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="font-mono text-[10px] text-foreground-faint">
                         {formatRelative(note.updatedAt)}
@@ -139,9 +166,22 @@ export function NotesView() {
         </div>
 
         {/* Reading / detail pane */}
-        <div className="flex-1 min-w-0 overflow-y-auto">
+        <div
+          className={cn(
+            "flex-1 min-w-0 overflow-y-auto",
+            !showingDetailOnMobile && "hidden sm:block"
+          )}
+        >
           {selected ? (
-            <div className="px-8 py-6 max-w-[640px]">
+            <div className="px-4 sm:px-8 py-4 sm:py-6 max-w-[640px]">
+              <button
+                type="button"
+                onClick={() => setSelectedId(null)}
+                className="flex sm:hidden items-center gap-1 text-[12px] text-foreground-muted mb-3 -ml-1 px-1 py-1"
+              >
+                <ChevronLeft size={15} strokeWidth={2} />
+                Notes
+              </button>
               <div className="flex items-start justify-between gap-4">
                 <h2 className="text-[16px] font-medium leading-snug">{selected.title}</h2>
                 <button
@@ -156,7 +196,7 @@ export function NotesView() {
                   <Trash2 size={14} strokeWidth={1.75} />
                 </button>
               </div>
-              <div className="flex items-center gap-2 mt-2 mb-5">
+              <div className="flex items-center gap-2 mt-2 mb-5 flex-wrap">
                 <span className="font-mono text-[10px] text-foreground-faint">
                   {new Date(selected.createdAt).toLocaleString(undefined, {
                     month: "short",
@@ -179,7 +219,7 @@ export function NotesView() {
               </p>
             </div>
           ) : (
-            <div className="flex items-center justify-center h-full text-[12px] text-foreground-faint">
+            <div className="hidden sm:flex items-center justify-center h-full text-[12px] text-foreground-faint">
               Select a note to read it
             </div>
           )}

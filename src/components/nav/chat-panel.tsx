@@ -1,19 +1,37 @@
 "use client";
 
+import { useState } from "react";
 import { X, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function ChatPanel({
   open,
   onClose,
+  initialQuery,
 }: {
   open: boolean;
   onClose: () => void;
+  /** Set when opened via the command palette — seeds the input once. */
+  initialQuery?: string;
 }) {
+  const [value, setValue] = useState("");
+  // Tracks which initialQuery we've already applied, so a new one (even an
+  // identical string sent twice) is detected without an effect. This is
+  // React's documented "adjusting state when a prop changes" pattern:
+  // compare during render and call setState conditionally in the render
+  // body itself, which React recognizes as a safe re-render rather than a
+  // cascading effect.
+  const [appliedQuery, setAppliedQuery] = useState<string | undefined>(undefined);
+
+  if (open && initialQuery && initialQuery !== appliedQuery) {
+    setValue(initialQuery);
+    setAppliedQuery(initialQuery);
+  }
+
   return (
     <div
       className={cn(
-        "fixed inset-y-0 right-0 w-full sm:w-[360px] bg-background-raised border-l border-border z-30 flex flex-col transition-transform duration-200",
+        "fixed inset-y-0 right-0 w-full sm:w-[360px] bg-background-raised border-l border-border z-[60] flex flex-col transition-transform duration-200",
         open ? "translate-x-0" : "translate-x-full"
       )}
       aria-hidden={!open}
@@ -40,17 +58,23 @@ export function ChatPanel({
         </div>
       </div>
 
-      <div className="shrink-0 border-t border-border p-3">
+      <div
+        className="shrink-0 border-t border-border p-3"
+        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      >
         <div className="flex items-center gap-2 border border-border bg-background px-3 h-9">
           <input
             type="text"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
             placeholder="Ask anything…"
             className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-foreground-faint"
           />
           <button
             type="button"
             aria-label="Send"
-            className="text-foreground-faint hover:text-foreground transition-colors"
+            disabled={!value.trim()}
+            className="text-foreground-faint hover:text-foreground transition-colors disabled:opacity-30"
           >
             <Send size={14} strokeWidth={1.75} />
           </button>

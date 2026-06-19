@@ -24,13 +24,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hub",
+  title: "My Worldview",
   description: "A quiet place for notes, tasks, and the rest of it.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Hub",
+    title: "My Worldview",
   },
   icons: {
     icon: [

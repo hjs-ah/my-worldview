@@ -10,18 +10,22 @@ import {
   MessageCircle,
   Settings,
   LayoutGrid,
+  Search,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useNavPreferences } from "@/hooks/use-nav-preferences";
 import { ThemeToggle } from "@/components/nav/theme-toggle";
-import type { NavItem } from "@/lib/nav-config";
+import { MobileTabBar } from "@/components/nav/mobile-tab-bar";
+import { isNavItemActive, type NavItem } from "@/lib/nav-config";
 
 export function NavShell({
   children,
   onOpenChat,
+  onOpenSearch,
 }: {
   children: React.ReactNode;
   onOpenChat: () => void;
+  onOpenSearch: () => void;
 }) {
   const { items, reorder, position, collapsed, toggleCollapsed, hydrated } =
     useNavPreferences();
@@ -48,10 +52,10 @@ export function NavShell({
   const isTop = position === "top";
 
   return (
-    <div className={cn("min-h-screen bg-background", isTop ? "flex flex-col" : "flex")}>
+    <div className={cn("min-h-screen bg-background", isTop ? "sm:flex sm:flex-col" : "sm:flex")}>
       <nav
         className={cn(
-          "shrink-0 bg-background-raised border-border flex z-20",
+          "hidden shrink-0 bg-background-raised border-border sm:flex z-20",
           isTop
             ? "flex-row items-center h-12 border-b px-3 gap-1"
             : cn(
@@ -69,7 +73,7 @@ export function NavShell({
         >
           {!isTop && !collapsed && (
             <span className="font-mono text-[11px] tracking-wider text-foreground-faint uppercase select-none">
-              Hub
+              My Worldview
             </span>
           )}
           {!isTop && (
@@ -88,10 +92,40 @@ export function NavShell({
           )}
           {isTop && (
             <span className="font-mono text-[11px] tracking-wider text-foreground-faint uppercase select-none px-1">
-              Hub
+              My Worldview
             </span>
           )}
         </div>
+
+        {!isTop && (
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            title="Search (⌘K)"
+            className={cn(
+              "flex items-center gap-2.5 text-[13px] text-foreground-muted hover:text-foreground hover:bg-grey-100/60 transition-colors mb-3",
+              collapsed ? "h-9 w-9 justify-center self-center" : "h-9 px-2.5 w-full"
+            )}
+          >
+            <Search size={15} strokeWidth={1.75} className="shrink-0" />
+            {!collapsed && (
+              <>
+                <span>Search</span>
+                <kbd className="ml-auto font-mono text-[10px] text-foreground-faint">⌘K</kbd>
+              </>
+            )}
+          </button>
+        )}
+        {isTop && (
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            title="Search (⌘K)"
+            className="flex items-center gap-1.5 h-8 px-2.5 text-[13px] text-foreground-muted hover:text-foreground hover:bg-grey-100/60 transition-colors"
+          >
+            <Search size={14} strokeWidth={1.75} />
+          </button>
+        )}
 
         {/* Nav items */}
         <ul
@@ -104,11 +138,7 @@ export function NavShell({
             <NavRow
               key={item.id}
               item={item}
-              active={
-                item.href === "/notes"
-                  ? pathname === "/" || (pathname?.startsWith("/notes") ?? false)
-                  : pathname?.startsWith(item.href) ?? false
-              }
+              active={isNavItemActive(item, pathname)}
               collapsed={!isTop && collapsed}
               isTop={isTop}
               draggable={!isTop}
@@ -151,7 +181,9 @@ export function NavShell({
         </div>
       </nav>
 
-      <main className="flex-1 min-w-0 min-h-screen">{children}</main>
+      <main className="flex-1 min-w-0 min-h-screen pb-14 sm:pb-0">{children}</main>
+
+      <MobileTabBar items={items} onOpenChat={onOpenChat} />
     </div>
   );
 }

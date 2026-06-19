@@ -14,7 +14,7 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex items-baseline justify-between border-b border-border px-6 py-4",
+        "flex items-baseline justify-between border-b border-border px-4 sm:px-6 py-3.5 sm:py-4",
         className
       )}
     >

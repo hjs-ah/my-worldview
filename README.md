@@ -1,4 +1,4 @@
-# Hub — Phase 2: Notes, Projects, Calendar, Tools
+# My Worldview — Phase 2.1: Mobile, Home Hub, Command Palette
 
 > **This is source code, not a website you can open directly.** There's no
 > `index.html` because this is a Next.js application — it has to be built
@@ -6,9 +6,37 @@
 > it produces any web page. See "Running it" below. Dragging this zip into
 > a static-site uploader won't show anything; that's expected, not a bug.
 
-Building on the Phase 1 shell. This phase adds the highest-priority feature
+Building on the Phase 1 shell. Phase 2 added the highest-priority feature
 (Notes, organized by your domains) plus a working Projects tracker wired to
 your real Notion database, a Calendar embed, and a Tools/Publications page.
+
+## What's new in this update
+
+- **Renamed** the app from "Hub" to "My Worldview" throughout (nav label,
+  page title, PWA manifest).
+- **Real mobile/tablet responsiveness.** The desktop sidebar now hides
+  below `sm` (640px) and is replaced by a fixed bottom tab bar — the first
+  4 nav items plus "Claude" and a "More" overflow sheet for the rest. Notes
+  switches from side-by-side list+detail to a single full-width pane with
+  back navigation, the way Apple Notes or Mail behaves on a phone. This
+  didn't exist before; the earlier build had no responsive breakpoints at
+  all, so nothing in DevTools' device toolbar could have shown a
+  difference — it does now.
+- **New home page** at `/` — a quick-capture composer that starts small and
+  expands past ~50 words, a mini task creator with priority tags, a launch
+  grid linking to the other sections, domain shortcuts, and a recent-notes
+  feed. `/notes` still exists as its own dedicated full view.
+- **Command palette** (`⌘K` / `Ctrl+K`, or the Search button in the
+  sidebar) — a centered overlay modeled on the Scratch app's prompt style,
+  hands off to the Ask Claude panel on submit.
+- **Voice waveform** — animated bars shown while voice capture is active,
+  used in both the home page composer and the full note composer.
+- **Favicon** — a greyscale globe (see below), replacing the default
+  Next.js icon.
+- **Icon library note:** Flaticon requires per-icon manual downloads and
+  attribution for free use, which doesn't fit a license-free codebase —
+  stuck with Lucide (MIT, already in the project) for everything, including
+  the new launch grid and search icons.
 
 ## Favicon
 
@@ -149,6 +177,23 @@ access to `fonts.googleapis.com`. Works fine on Vercel. In a network-
 restricted sandbox you'll see a fetch error — swap the three Google Font
 imports in `src/app/layout.tsx` for system font stacks to verify the build,
 then restore before deploying.
+
+## Troubleshooting
+
+**404 right after a deploy, even though the build log looks clean** — this
+happened once already. A stale or corrupted Vercel build cache from an
+earlier deployment can cause this even when the latest build succeeds.
+Fix: redeploy with "Use existing Build Cache" turned off (toggle in
+Vercel's redeploy dialog).
+
+**Projects page shows a connection error** — confirm both `NOTION_TOKEN`
+and `NOTION_PROJECTS_DB_ID` are set in Vercel (Settings → Environment
+Variables) *and* that you've redeployed since adding them — env vars only
+apply to deployments created after they're set. To check directly: open
+`https://your-domain.vercel.app/api/projects` in a browser tab. A
+`{"rows": [...]}` response means it's working; an `{"error": ...}` response
+tells you exactly what's wrong (missing env vars, wrong data source ID, or
+the integration not being shared with the database in Notion).
 
 ## What's next (Phase 3+)
 
