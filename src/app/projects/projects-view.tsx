@@ -65,7 +65,7 @@ export function ProjectsView() {
           <button
             type="button"
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             Log update
@@ -94,7 +94,7 @@ export function ProjectsView() {
               const domain = getDomain(p.domain);
               const DomainIcon = domain.icon;
               return (
-                <div key={p.id} className="border border-border px-4 py-3 flex flex-col gap-2">
+                <div key={p.id} className="border border-border rounded-md px-4 py-3 flex flex-col gap-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       <DomainIcon size={12} strokeWidth={1.75} className="text-foreground-faint shrink-0" />
@@ -162,7 +162,7 @@ export function ProjectsView() {
           </div>
 
           {trackerError && (
-            <div className="text-[12px] text-foreground-muted leading-relaxed max-w-[480px] border border-border px-4 py-3">
+            <div className="text-[12px] text-foreground-muted leading-relaxed max-w-[480px] border border-border rounded-md px-4 py-3">
               Couldn&apos;t load the live tracker yet ({trackerError}). This
               connects once <code className="font-mono text-[11px]">NOTION_TOKEN</code> and{" "}
               <code className="font-mono text-[11px]">NOTION_PROJECTS_DB_ID</code> are

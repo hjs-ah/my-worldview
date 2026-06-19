@@ -1,3 +1,25 @@
+# My Worldview — Phase 2.2: Typography Weight, Warmth Pass
+
+## What's new in this update
+
+- **Title weight, not a new typeface.** Tested both a serif pairing and
+  several sans-serif alternatives (Geist, Space Grotesk) against the
+  current Inter — the answer was neither: titles and the home headline now
+  render at semibold (600) instead of medium (500), keeping Inter
+  throughout. List rows stay at medium deliberately, so the hierarchy is
+  headline/title moments are bold, scannable lists stay calm.
+- **Rounded corners on content surfaces** (cards, panels, buttons, inputs,
+  the command palette) — small radius, not a redesign. Structural chrome
+  anchored to the screen edge (the nav rail, mobile tab bar, page header's
+  bottom border) stays sharp on purpose; rounding something pinned to the
+  viewport edge looks broken, not soft.
+- **Command palette now has a real shadow** instead of a hard border,
+  closer to the floating-modal feel in the Scratch reference screenshot.
+- **New hand-drawn empty-state illustration** — an open notebook with a
+  pen, original artwork (not a copy of any reference), used on the Notes
+  detail pane and the home page's empty recent-notes card. Small, faint,
+  greyscale — meant to add warmth without becoming a mascot.
+
 # My Worldview — Phase 2.1: Mobile, Home Hub, Command Palette
 
 > **This is source code, not a website you can open directly.** There's no

@@ -92,7 +92,7 @@ export function NoteComposer({
         <select
           value={domain}
           onChange={(e) => setDomain(e.target.value as DomainId)}
-          className="bg-background border border-border text-[12px] h-7 px-2 outline-none text-foreground-muted"
+          className="bg-background border border-border rounded text-[12px] h-7 px-2 outline-none text-foreground-muted"
         >
           {DOMAINS.map((d) => (
             <option key={d.id} value={d.id}>
@@ -105,7 +105,7 @@ export function NoteComposer({
           {tags.map((t) => (
             <span
               key={t}
-              className="inline-flex items-center gap-1 font-mono text-[10px] border border-border px-1.5 h-6 text-foreground-muted"
+              className="inline-flex items-center gap-1 font-mono text-[10px] border border-border rounded px-1.5 h-6 text-foreground-muted"
             >
               #{t}
               <button type="button" onClick={() => removeTag(t)} aria-label={`Remove tag ${t}`}>

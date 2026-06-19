@@ -74,7 +74,7 @@ export function IntakeForm({
         <select
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
-          className="flex-1 bg-background border border-border text-[12px] h-8 px-2 outline-none text-foreground-muted"
+          className="flex-1 bg-background border border-border rounded text-[12px] h-8 px-2 outline-none text-foreground-muted"
         >
           {DOMAINS.filter((d) => d.notionOption).map((d) => (
             <option key={d.id} value={d.notionOption}>
@@ -85,7 +85,7 @@ export function IntakeForm({
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="flex-1 bg-background border border-border text-[12px] h-8 px-2 outline-none text-foreground-muted"
+          className="flex-1 bg-background border border-border rounded text-[12px] h-8 px-2 outline-none text-foreground-muted"
         >
           {STATUS_OPTIONS.map((s) => (
             <option key={s} value={s}>

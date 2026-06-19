@@ -26,7 +26,7 @@ export function QuickTask() {
   }
 
   return (
-    <div className="border border-border-strong bg-background-raised">
+    <div className="border border-border-strong bg-background-raised rounded-md overflow-hidden">
       <div className="px-4 pt-3 pb-2 border-b border-border flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-wider text-foreground-faint">
           Tasks

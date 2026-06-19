@@ -55,7 +55,7 @@ export function QuickComposer({
   return (
     <div
       className={cn(
-        "border border-border-strong bg-background-raised transition-[height] duration-150",
+        "border border-border-strong bg-background-raised rounded-md overflow-hidden transition-[height] duration-150",
         "flex flex-col"
       )}
     >

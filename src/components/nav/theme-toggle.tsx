@@ -30,7 +30,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={cn(
-        "inline-flex items-center border border-border bg-background-raised",
+        "inline-flex items-center border border-border bg-background-raised rounded overflow-hidden",
         compact ? "h-7" : "h-8"
       )}
       role="radiogroup"

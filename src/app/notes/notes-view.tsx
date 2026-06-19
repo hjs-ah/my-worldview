@@ -9,6 +9,7 @@ import { DOMAINS, type DomainId } from "@/lib/domains";
 import { NoteComposer } from "@/app/notes/note-composer";
 import { cn } from "@/lib/utils";
 import type { Note } from "@/lib/notes-types";
+import { EmptyNotebookIllustration } from "@/components/illustrations/empty-notebook";
 
 function formatRelative(iso: string): string {
   const date = new Date(iso);
@@ -66,7 +67,7 @@ export function NotesView() {
           <button
             type="button"
             onClick={() => setComposing(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             New note
@@ -183,7 +184,7 @@ export function NotesView() {
                 Notes
               </button>
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-[16px] font-medium leading-snug">{selected.title}</h2>
+                <h2 className="text-[16px] font-semibold leading-snug">{selected.title}</h2>
                 <button
                   type="button"
                   onClick={async () => {
@@ -208,7 +209,7 @@ export function NotesView() {
                 {selected.tags.map((t) => (
                   <span
                     key={t}
-                    className="font-mono text-[10px] border border-border px-1.5 py-0.5 text-foreground-muted"
+                    className="font-mono text-[10px] border border-border rounded px-1.5 py-0.5 text-foreground-muted"
                   >
                     #{t}
                   </span>
@@ -219,8 +220,11 @@ export function NotesView() {
               </p>
             </div>
           ) : (
-            <div className="hidden sm:flex items-center justify-center h-full text-[12px] text-foreground-faint">
-              Select a note to read it
+            <div className="hidden sm:flex flex-col items-center justify-center h-full gap-4 px-6">
+              <EmptyNotebookIllustration className="w-28 h-auto text-foreground-faint" />
+              <p className="text-[12.5px] text-foreground-faint">
+                {notes.length > 0 ? "Select a note to read it" : "Nothing written yet — start one on the left"}
+              </p>
             </div>
           )}
         </div>

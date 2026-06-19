@@ -62,7 +62,7 @@ export function ChatPanel({
         className="shrink-0 border-t border-border p-3"
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
-        <div className="flex items-center gap-2 border border-border bg-background px-3 h-9">
+        <div className="flex items-center gap-2 border border-border rounded bg-background px-3 h-9">
           <input
             type="text"
             value={value}

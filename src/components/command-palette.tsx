@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -57,7 +56,7 @@ function CommandPaletteInner({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[560px] bg-background-raised border border-border-strong shadow-sm"
+        className="w-full max-w-[560px] bg-background-raised border border-border rounded-lg shadow-xl shadow-foreground/10 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 h-14 border-b border-border">
@@ -81,13 +80,13 @@ function CommandPaletteInner({
 
         <div className="flex items-center justify-between px-4 h-9 text-[11px] text-foreground-faint">
           <span className="flex items-center gap-1.5">
-            <kbd className={cn("font-mono border border-border px-1.5 py-0.5 bg-background-raised")}>
+            <kbd className="font-mono border border-border rounded px-1.5 py-0.5 bg-background-raised">
               Esc
             </kbd>
             to close
           </span>
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono border border-border px-1.5 py-0.5 bg-background-raised">
+            <kbd className="font-mono border border-border rounded px-1.5 py-0.5 bg-background-raised">
               Enter
             </kbd>
             to submit

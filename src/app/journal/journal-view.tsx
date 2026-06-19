@@ -24,7 +24,7 @@ export function JournalView() {
           <button
             type="button"
             onClick={() => setComposing(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong hover:bg-grey-100/60 transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             New entry
@@ -56,7 +56,7 @@ export function JournalView() {
           {entries.map((entry) => (
             <div key={entry.id}>
               <div className="flex items-baseline gap-2 mb-1.5">
-                <h2 className="text-[14px] font-medium">{entry.title}</h2>
+                <h2 className="text-[14px] font-semibold">{entry.title}</h2>
                 <span className="font-mono text-[10px] text-foreground-faint">
                   {new Date(entry.createdAt).toLocaleDateString(undefined, {
                     month: "short",

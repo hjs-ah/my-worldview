@@ -19,7 +19,7 @@ export function PageHeader({
       )}
     >
       <div className="flex items-baseline gap-3">
-        <h1 className="text-[15px] font-medium tracking-tight">{title}</h1>
+        <h1 className="text-[15px] font-semibold tracking-tight">{title}</h1>
         {meta && (
           <span className="font-mono text-[11px] text-foreground-faint tabular-nums">
             {meta}

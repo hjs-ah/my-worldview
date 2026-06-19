@@ -6,6 +6,7 @@ import { QuickComposer } from "@/app/home/quick-composer";
 import { QuickTask } from "@/app/home/quick-task";
 import { LaunchGrid, DomainSummary } from "@/app/home/launch-grid";
 import { getDomain } from "@/lib/domains";
+import { EmptyNotebookIllustration } from "@/components/illustrations/empty-notebook";
 
 function formatRelative(iso: string): string {
   const date = new Date(iso);
@@ -27,7 +28,7 @@ export function HomeView() {
   return (
     <div className="flex flex-col h-full overflow-y-auto">
       <div className="border-b border-border px-4 sm:px-6 py-3.5 sm:py-4">
-        <h1 className="text-[15px] font-medium tracking-tight">My Worldview</h1>
+        <h1 className="text-[15px] font-semibold tracking-tight">My Worldview</h1>
       </div>
 
       <div className="flex-1 px-4 sm:px-6 py-5 max-w-[760px] w-full mx-auto flex flex-col gap-5">
@@ -51,7 +52,8 @@ export function HomeView() {
           </div>
 
           {loaded && recent.length === 0 && (
-            <div className="border border-border px-4 py-6 text-center">
+            <div className="border border-border rounded-md px-4 py-8 flex flex-col items-center gap-3 text-center">
+              <EmptyNotebookIllustration className="w-20 h-auto text-foreground-faint" />
               <p className="text-[12px] text-foreground-faint">
                 Nothing yet — start typing above, or tap the mic.
               </p>
@@ -59,7 +61,7 @@ export function HomeView() {
           )}
 
           {recent.length > 0 && (
-            <div className="border border-border">
+            <div className="border border-border rounded-md overflow-hidden">
               {recent.map((note, i) => {
                 const domain = getDomain(note.domain);
                 return (

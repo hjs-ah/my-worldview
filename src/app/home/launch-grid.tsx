@@ -14,7 +14,7 @@ const QUICK_LAUNCH = [
 
 export function LaunchGrid() {
   return (
-    <div className="border border-border-strong bg-background-raised">
+    <div className="border border-border-strong bg-background-raised rounded-md overflow-hidden">
       <div className="px-4 pt-3 pb-2 border-b border-border">
         <span className="font-mono text-[10px] uppercase tracking-wider text-foreground-faint">
           Launch
@@ -52,7 +52,7 @@ export function DomainSummary() {
           <Link
             key={d.id}
             href={`/notes?domain=${d.id}`}
-            className="flex items-center gap-2 border border-border px-3 py-2.5 hover:bg-grey-100/40 transition-colors"
+            className="flex items-center gap-2 border border-border rounded-md px-3 py-2.5 hover:bg-grey-100/40 transition-colors"
           >
             <Icon size={13} strokeWidth={1.75} className="text-foreground-faint shrink-0" />
             <span className="text-[12px] text-foreground-muted truncate">{d.label}</span>

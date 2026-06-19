@@ -30,7 +30,7 @@ export function CalendarView() {
               href="https://calendar.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong hover:bg-grey-100/60 transition-colors"
+              className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
             >
               <ExternalLink size={12} strokeWidth={1.75} />
               Open Google Calendar
@@ -39,7 +39,7 @@ export function CalendarView() {
               type="button"
               onClick={() => setEditing((v) => !v)}
               aria-label="Calendar settings"
-              className="h-7 w-7 flex items-center justify-center border border-border-strong hover:bg-grey-100/60 transition-colors"
+              className="h-7 w-7 flex items-center justify-center border border-border-strong rounded hover:bg-grey-100/60 transition-colors"
             >
               <Settings2 size={13} strokeWidth={1.75} />
             </button>
@@ -57,7 +57,7 @@ export function CalendarView() {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="you@gmail.com or long calendar ID"
-              className="flex-1 bg-background border border-border text-[12px] h-8 px-2 outline-none"
+              className="flex-1 bg-background border border-border rounded text-[12px] h-8 px-2 outline-none"
             />
             <button
               type="button"

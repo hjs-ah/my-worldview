@@ -16,7 +16,7 @@ export function SettingsForm() {
         <p className="text-[12px] text-foreground-muted mb-3 leading-relaxed">
           Choose where the section list sits. Drag items within it to reorder.
         </p>
-        <div className="inline-flex border border-border" role="radiogroup" aria-label="Navigation position">
+        <div className="inline-flex border border-border rounded overflow-hidden" role="radiogroup" aria-label="Navigation position">
           <button
             type="button"
             role="radio"
