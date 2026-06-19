@@ -104,7 +104,11 @@ export function NavShell({
             <NavRow
               key={item.id}
               item={item}
-              active={pathname?.startsWith(item.href) ?? false}
+              active={
+                item.href === "/notes"
+                  ? pathname === "/" || (pathname?.startsWith("/notes") ?? false)
+                  : pathname?.startsWith(item.href) ?? false
+              }
               collapsed={!isTop && collapsed}
               isTop={isTop}
               draggable={!isTop}
