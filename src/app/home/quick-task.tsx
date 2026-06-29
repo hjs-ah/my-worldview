@@ -26,7 +26,7 @@ export function QuickTask() {
   }
 
   return (
-    <div className="border border-border-strong bg-background-raised rounded-md overflow-hidden">
+    <div className="border border-divider bg-background-editor rounded-md overflow-hidden">
       <div className="px-4 pt-3 pb-2 border-b border-border flex items-center justify-between">
         <span className="font-mono text-[10px] uppercase tracking-wider text-foreground-faint">
           Tasks
@@ -66,7 +66,7 @@ export function QuickTask() {
             type="button"
             onClick={handleAdd}
             disabled={!title.trim()}
-            className="ml-auto h-6 w-6 flex items-center justify-center border border-border-strong text-foreground-muted hover:text-foreground transition-colors disabled:opacity-30"
+            className="ml-auto h-6 w-6 flex items-center justify-center border border-divider text-foreground-muted hover:text-foreground transition-colors disabled:opacity-30"
             aria-label="Add task"
           >
             <Plus size={12} strokeWidth={2} />
@@ -83,7 +83,7 @@ export function QuickTask() {
               onClick={() => toggle(task.id)}
               className="w-full flex items-center gap-2.5 px-4 py-2 text-left hover:bg-bg-muted transition-colors"
             >
-              <span className="h-3.5 w-3.5 border border-border-strong flex items-center justify-center shrink-0">
+              <span className="h-3.5 w-3.5 border border-divider flex items-center justify-center shrink-0">
                 <Check size={9} strokeWidth={2.5} className="opacity-0" />
               </span>
               <span className="text-[12.5px] truncate flex-1">{task.title}</span>

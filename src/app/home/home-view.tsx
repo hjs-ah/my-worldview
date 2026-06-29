@@ -27,7 +27,7 @@ export function HomeView() {
 
   return (
     <div className="flex flex-col h-full overflow-y-auto">
-      <div className="border-b border-border px-4 sm:px-6 py-3.5 sm:py-4">
+      <div className="border-b border-divider px-4 sm:px-6 py-3.5 sm:py-4">
         <h1 className="text-[15px] font-semibold tracking-tight">My Worldview</h1>
       </div>
 
@@ -52,7 +52,7 @@ export function HomeView() {
           </div>
 
           {loaded && recent.length === 0 && (
-            <div className="border border-border rounded-md px-4 py-8 flex flex-col items-center gap-3 text-center">
+            <div className="rounded-md px-4 py-8 flex flex-col items-center gap-3 text-center bg-background">
               <EmptyNotebookIllustration className="w-20 h-auto text-foreground-faint" />
               <p className="text-[12px] text-foreground-faint">
                 Nothing yet — start typing above, or tap the mic.
@@ -61,7 +61,7 @@ export function HomeView() {
           )}
 
           {recent.length > 0 && (
-            <div className="border border-border rounded-md overflow-hidden">
+            <div className="rounded-md overflow-hidden bg-background">
               {recent.map((note, i) => {
                 const domain = getDomain(note.domain);
                 return (

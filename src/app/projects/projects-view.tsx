@@ -65,7 +65,7 @@ export function ProjectsView() {
           <button
             type="button"
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-bg-muted transition-colors"
+            className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-divider rounded hover:bg-bg-muted transition-colors"
           >
             <Plus size={13} strokeWidth={2} />
             Log update

@@ -50,7 +50,7 @@ export function IntakeForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-b border-border px-6 py-4 flex flex-col gap-3 bg-background-raised"
+      className="border-b border-border px-6 py-4 flex flex-col gap-3 bg-background-editor"
     >
       <div className="flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-wider text-foreground-faint">

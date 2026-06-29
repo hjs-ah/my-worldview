@@ -63,7 +63,7 @@ export function NoteComposer({
   }
 
   return (
-    <div className="border-b border-border px-6 py-4 flex flex-col gap-3 bg-background-raised">
+    <div className="border-b border-border px-6 py-4 flex flex-col gap-3 bg-background-editor">
       <input
         autoFocus
         value={title}

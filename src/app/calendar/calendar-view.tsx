@@ -30,7 +30,7 @@ export function CalendarView() {
               href="https://calendar.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-border-strong rounded hover:bg-bg-muted transition-colors"
+              className="flex items-center gap-1.5 h-7 px-3 text-[12px] border border-divider rounded hover:bg-bg-muted transition-colors"
             >
               <ExternalLink size={12} strokeWidth={1.75} />
               Open Google Calendar
@@ -39,7 +39,7 @@ export function CalendarView() {
               type="button"
               onClick={() => setEditing((v) => !v)}
               aria-label="Calendar settings"
-              className="h-7 w-7 flex items-center justify-center border border-border-strong rounded hover:bg-bg-muted transition-colors"
+              className="h-7 w-7 flex items-center justify-center border border-divider rounded hover:bg-bg-muted transition-colors"
             >
               <Settings2 size={13} strokeWidth={1.75} />
             </button>
@@ -48,7 +48,7 @@ export function CalendarView() {
       />
 
       {editing && (
-        <div className="border-b border-border px-6 py-4 bg-background-raised flex flex-col gap-2">
+        <div className="border-b border-border px-6 py-4 bg-background-editor flex flex-col gap-2">
           <label className="text-[12px] text-foreground-muted">
             Google Calendar ID (find under Calendar settings → Integrate calendar)
           </label>

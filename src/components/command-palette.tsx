@@ -57,7 +57,7 @@ function CommandPaletteInner({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-background-raised rounded-xl shadow-2xl overflow-hidden border border-border animate-slide-down flex flex-col"
+        className="relative w-full max-w-2xl bg-background-editor rounded-xl shadow-2xl overflow-hidden border border-border animate-slide-down flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="border-b border-border flex-none">
