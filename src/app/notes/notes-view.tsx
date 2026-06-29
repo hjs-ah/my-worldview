@@ -267,7 +267,6 @@ export function NotesView() {
               {/* Body — Bear uses generous line-height and comfortable measure */}
               <p
                 className="text-[15px] leading-[1.8] whitespace-pre-wrap text-foreground"
-                style={{ fontFamily: "var(--font-body, var(--font-sans))" }}
               >
                 {selected.body}
               </p>

@@ -101,7 +101,6 @@
   --color-accent:            var(--accent);
   --color-ring:              var(--accent);
   --font-sans: var(--font-inter);
-  --font-body: var(--font-plex);
   --font-mono: var(--font-jetbrains);
 }
 

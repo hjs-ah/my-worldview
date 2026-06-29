@@ -65,7 +65,7 @@ export function JournalView() {
                   })}
                 </span>
               </div>
-              <p className="text-[14px] font-[family-name:var(--font-body)] leading-relaxed whitespace-pre-wrap text-foreground-muted">
+              <p className="text-[14px] leading-relaxed whitespace-pre-wrap text-foreground-muted">
                 {entry.body}
               </p>
             </div>

@@ -71,7 +71,7 @@ export function QuickComposer({
         placeholder="What's on your mind?"
         rows={expanded ? 8 : 2}
         className={cn(
-          "w-full bg-transparent resize-none outline-none px-4 py-3 text-[14px] leading-relaxed font-[family-name:var(--font-body)] placeholder:text-foreground-faint transition-all duration-150"
+          "w-full bg-transparent resize-none outline-none px-4 py-3 text-[14px] leading-relaxed placeholder:text-foreground-faint transition-all duration-150"
         )}
       />
 

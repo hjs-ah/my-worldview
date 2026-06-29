@@ -107,7 +107,7 @@ export function IntakeForm({
         onChange={(e) => setNotes(e.target.value)}
         placeholder="Where things left off, next steps, who it affects…"
         rows={3}
-        className="bg-transparent text-[13px] font-[family-name:var(--font-body)] leading-relaxed outline-none placeholder:text-foreground-faint resize-none"
+        className="bg-transparent text-[13px] leading-relaxed outline-none placeholder:text-foreground-faint resize-none"
       />
 
       {error && <div className="text-[12px] text-foreground-muted">{error}</div>}
